@@ -1,0 +1,58 @@
+# Adapted from z3z1ma/dotfiles (dot_config/ghostty/config)
+# Adjusted for this machine: zsh instead of fish, no Nix paths.
+
+theme = "Catppuccin Mocha"
+
+# Nerd fonts (installed: VictorMono Nerd Font + Symbols Nerd Font).
+# Primary is VictorMono; Symbols is a fallback so any missing glyph still renders.
+font-family = "VictorMono Nerd Font Mono"
+font-family = "Symbols Nerd Font Mono"
+font-family-italic = "VictorMono Nerd Font Mono"
+font-family-bold-italic = "VictorMono Nerd Font Mono"
+font-style-italic = "Italic"
+font-style-bold-italic = "Italic"
+
+# Start every new surface in WORK, then launch a fresh tmux session (zsh login shell)
+working-directory = /Users/bryandun/WORK
+command = /bin/zsh -l -c "tmux new-session"
+shell-integration = zsh
+
+window-decoration = "auto"
+
+background-opacity = 0.80
+background = #0f1117
+background-blur = true
+
+confirm-close-surface = false
+macos-option-as-alt = true
+maximize = true
+clipboard-read = allow
+macos-non-native-fullscreen = true
+
+window-colorspace = display-p3
+alpha-blending = linear-corrected
+
+# Send Ctrl+<number> as unique CSI codes so tmux/nvim can bind them
+keybind = ctrl+one=csi:1;5P
+keybind = ctrl+two=csi:1;5Q
+keybind = ctrl+three=csi:1;5R
+keybind = ctrl+four=csi:1;5S
+keybind = ctrl+five=csi:15;5~
+keybind = ctrl+six=csi:17;5~
+keybind = ctrl+seven=csi:18;5~
+keybind = ctrl+eight=csi:19;5~
+keybind = ctrl+nine=csi:20;5~
+
+# Personal keeps (from previous config)
+keybind = shift+page_up=scroll_page_up
+keybind = shift+page_down=scroll_page_down
+
+# cmd+left = beginning of line. Ghostty's default sends \x01 (Ctrl+A), which
+# collides with the tmux prefix (C-a) and drops tmux into prefix/command mode.
+# Send Home (^[[1~) instead — zsh binds it to beginning-of-line, no prefix clash.
+keybind = super+arrow_left=text:\x1b[1~
+
+# Native tabs are disabled (window-decoration = none) and I use tmux for tabs —
+# unbind Ghostty's ctrl tab keys so they stop warning and pass through to tmux/programs
+keybind = ctrl+tab=unbind
+keybind = ctrl+shift+tab=unbind

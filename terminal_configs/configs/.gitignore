@@ -1,0 +1,14 @@
+.DS_Store
+
+# Machine-local overrides and secrets — never commit
+*.local
+.zshrc.local
+.gitconfig.local
+
+# tmux: TPM-installed plugins and resurrect session snapshots
+config/tmux/plugins/
+config/tmux/resurrect/
+
+# Backups
+*.bak
+*.bak.*
